@@ -25,6 +25,7 @@ function makeUser(
     sign_in_options: {
       email_password: 'set',
       google: 'not_connected',
+      apple: 'not_connected',
     },
     last_login_at: null,
     ...rest,

@@ -15,6 +15,7 @@ function userWithRole(role: User['role']): User {
     sign_in_options: {
       email_password: 'set',
       google: 'not_connected',
+      apple: 'not_connected',
     },
     actions: {
       deletable: false,
