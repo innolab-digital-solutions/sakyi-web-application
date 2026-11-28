@@ -32,6 +32,7 @@ export type User = {
   sign_in_options: {
     email_password: 'set' | 'not_set';
     google: 'connected' | 'not_connected';
+    apple: 'connected' | 'not_connected';
   };
   actions: UserActions;
   last_login_at: string | null;
