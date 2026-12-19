@@ -101,10 +101,11 @@ const ROLE_BADGE_STYLES: Record<
   'Super Admin': SUPER_ADMIN_BADGE,
 };
 
-const COLUMN_COUNT = 7;
+const COLUMN_COUNT = 8;
 
 const SKELETON_WIDTHS = [
   'w-56',
+  'w-28',
   'w-28',
   'w-28',
   'w-28',
@@ -192,6 +193,25 @@ function isEmailSignInEnabled(user: User): boolean {
 
 function isGoogleSignInConnected(user: User): boolean {
   const raw = String(user.sign_in_options?.google ?? '')
+    .trim()
+    .toLowerCase();
+
+  const disconnectedMarkers = new Set([
+    '',
+    'not_connected',
+    'not connected',
+    'disconnected',
+    'disabled',
+    'false',
+    '0',
+    'none',
+  ]);
+
+  return !disconnectedMarkers.has(raw);
+}
+
+function isAppleSignInConnected(user: User): boolean {
+  const raw = String(user.sign_in_options?.apple ?? '')
     .trim()
     .toLowerCase();
 
@@ -403,6 +423,7 @@ export default function UserListTable() {
               <TableHead>Status</TableHead>
               <TableHead>Email Sign-In</TableHead>
               <TableHead>Google Sign-In</TableHead>
+              <TableHead>Apple Sign-In</TableHead>
               <TableHead>Last Login At</TableHead>
               <TableHead>Actions</TableHead>
             </TableRow>
@@ -512,6 +533,12 @@ export default function UserListTable() {
 
                     <TableCell>
                       {isGoogleSignInConnected(user)
+                        ? 'Connected'
+                        : 'Not connected'}
+                    </TableCell>
+
+                    <TableCell>
+                      {isAppleSignInConnected(user)
                         ? 'Connected'
                         : 'Not connected'}
                     </TableCell>
